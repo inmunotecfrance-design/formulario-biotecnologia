@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formulario Biotecnología</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }body { font-family: sans-serif; background: #f0f4f8; }.phone { max-width: 380px; margin: 1rem auto; background: #f8fafc; border-radius: 32px; border: 0.5px solid #cbd5e1; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }.screen { background: #ffffff; min-height: 480px; display: flex; flex-direction: column; }.topbar { background: #0a2240; padding: 14px 20px 10px; display: flex; align-items: center; gap: 12px; }.topbar .avatar { width: 36px; height: 36px; border-radius: 50%; background: #1a5fa0; display: flex; align-items: center; justify-content: center; }.topbar .avatar i { font-size: 18px; color: #e0f0ff; }.topbar .info { flex: 1; }.topbar .name { font-size: 13px; font-weight: 500; color: #fff; }.topbar .status { font-size: 11px; color: #90bce0; display: flex; align-items: center; gap: 4px; }.dot { width: 6px; height: 6px; border-radius: 50%; background: #4caf50; animation: pulse 1.5s infinite; }@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }.timer { font-size: 12px; color: #90bce0; font-variant-numeric: tabular-nums; }.chat { flex: 1; padding: 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; max-height: 360px; }.msg-agent { display: flex; gap: 8px; align-items: flex-end; }.msg-agent .bubble { background: #e0f2fe; color: #0f172a; border-radius: 16px 16px 16px 4px; padding: 10px 13px; font-size: 13px; max-width: 260px; line-height: 1.5; border: 0.5px solid #bae6fd; }.msg-user { display: flex; justify-content: flex-end; }.msg-user .bubble { background: #0a2240; color: #e8f2ff; border-radius: 16px 16px 4px 16px; padding: 10px 13px; font-size: 13px; max-width: 260px; line-height: 1.5; }.agent-icon { width: 26px; height: 26px; border-radius: 50%; background: #1a5fa0; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }.agent-icon i { font-size: 13px; color: #e0f0ff; }.progress-bar { height: 3px; background: #e2e8f0; }.progress-fill { height: 100%; background: #1a7fc1; transition: width 0.4s ease; }.options-area { padding: 10px 12px; border-top: 0.5px solid #e2e8f0; background: #f8fafc; }.options-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }.opt-btn { background: #ffffff; border: 0.5px solid #cbd5e1; border-radius: 20px; padding: 7px 13px; font-size: 12px; color: #0f172a; cursor: pointer; transition: all 0.15s; }.opt-btn:hover { background: #e0f2fe; border-color: #7dd3fc; }.opt-btn.selected { background: #0a2240; color: #e8f2ff; border-color: #0a2240; }.text-input-row { display: flex; gap: 6px; }.text-input-row input { flex: 1; padding: 8px 12px; border-radius: 20px; border: 0.5px solid #cbd5e1; font-size: 13px; background: #ffffff; color: #0f172a; }.send-btn { width: 34px; height: 34px; border-radius: 50%; background: #0a2240; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }.send-btn i { font-size: 16px; color: #e8f2ff; }.send-btn:disabled { opacity: 0.4; cursor: not-allowed; }.section-badge { font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; text-align: center; padding: 4px 0 2px; }.multi-note { font-size: 11px; color: #64748b; text-align: center; margin-bottom: 4px; }.confirm-btn { width: 100%; padding: 8px; background: #0a2240; color: #e8f2ff; border: none; border-radius: 20px; font-size: 13px; cursor: pointer; margin-top: 4px; }.confirm-btn:disabled { opacity: 0.4; }.end-screen { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center; gap: 12px; }.end-screen i { font-size: 48px; color: #1a7fc1; }.end-screen h3 { font-size: 16px; font-weight: 500; color: #0f172a; }.end-screen p { font-size: 13px; color: #64748b; line-height: 1.6; }</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"></head><body><div class="phone">
+  <div class="screen" id="screen">
+    <div class="topbar">
+      <div class="avatar"><i class="ti ti-robot" aria-hidden="true"></i></div>
+      <div class="info">
+        <div class="name">Agente Bio Premium</div>
+        <div class="status"><span class="dot"></span> Llamada en curso</div>
+      </div>
+      <div class="timer" id="timer">0:00</div>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progress" style="width:0%"></div></div>
+    <div class="chat" id="chat"></div>
+    <div class="options-area" id="options-area"></div>
+  </div></div><script>
+
+// ==========================================
+// 📬 CONFIGURACIÓN DIRECTA A TU GMAIL
+// ==========================================
+const TU_CORREO = "inmunotec.france@gmail.com"; 
+// ==========================================
+
+const questions = [
+  { section: "Bienvenida", type: "welcome", text: "¡Bienvenido/a al proceso de selección de Representantes Oficiales de Laboratorio de Biotecnología! 🧬 Soy tu agente virtual y te haré algunas preguntas. ¿Listo/a para comenzar?" },
+  { section: "Datos Personales", key: "Nombre y Apellido", type: "text", text: "Perfecto. Empecemos. ¿Cuál es tu nombre and apellido?" },
+  { section: "Datos Personales", key: "Edad", type: "number", text: "Gracias. ¿Cuántos años tienes?" },
+  { section: "Datos Personales", key: "Ciudad y País", type: "text", text: "¿En qué ciudad y país te encuentras actualmente?" },
+  { section: "Datos Personales", key: "Teléfono", type: "text", text: "¿Cuál es tu número de teléfono?" },
+  { section: "Datos Personales", key: "WhatsApp", type: "text", text: "¿Tienes WhatsApp? De ser así, ¿cuál es el número?" },
+  { section: "Datos Personales", key: "Correo Electrónico", type: "text", text: "¿Cuál es tu correo electrónico?" },
+  { section: "Perfil Profesional", key: "Dedicación Actual", type: "single", opts: ["Emprendedor/a","Ventas","Salud y bienestar","Marketing digital","Profesional independiente","Empresario/a","Otro"], text: "¿A qué te dedicas actualmente?" },
+  { section: "Perfil Profesional", key: "Profesional de la Salud", type: "single", opts: ["Médico/a","Enfermero/a","Kinesiólogo/a","Osteópata","Nutricionista","Farmacéutico/a","Bioquímico/a","Psicólogo/a","Estudiante de ciencias de la salud","Otro","No pertenezco al área de salud"], text: "¿Eres profesional de la salud?" },
+  { section: "Perfil Profesional", key: "Especialidad Médica", type: "text", text: "Si eres médico/a, ¿cuál es tu especialidad? (Si no aplica, escribe «No aplica»)", condition: (r) => r["Profesional de la Salud"] === "Médico/a" },
+  { section: "Perfil Profesional", key: "Experiencia Comercial", type: "single", opts: ["Sí","No"], text: "¿Tienes experiencia comercial?" },
+  { section: "Perfil Profesional", key: "Áreas de Experiencia", type: "multi", opts: ["Salud","Bienestar","Suplementación","Biotecnología","Marketing","Ventas","Ninguna"], text: "¿En cuáles de estas áreas has trabajado anteriormente? (Puedes elegir varias)" },
+  { section: "Perfil Profesional", key: "Atiende Pacientes / Comunidad", type: "single", opts: ["Sí, presencial","Sí, online","Ambas","No"], text: "¿Actualmente atiendes pacientes o tienes comunidad propia?" },
+  { section: "Disponibilidad", key: "Horas Disponibles", type: "single", opts: ["5 a 10 horas","10 a 20 horas","Más de 20 horas","Tiempo completo"], text: "¿Cuántas horas por semana puedes dedicar a este proyecto?" },
+  { section: "Disponibilidad", key: "Qué Busca Actualmente", type: "multi", opts: ["Ingreso adicional","Cambio profesional","Proyecto a largo plazo","Desarrollo internacional","Independencia financiera","Networking profesional"], text: "¿Qué buscas actualmente? (Puedes elegir varias opciones)" },
+  { section: "Motivación", key: "Por qué le interesa", type: "textarea", text: "¿Por qué te interesa esta oportunidad? Cuéntame con tus propias palabras." },
+  { section: "Motivación", key: "Qué le motiva de la salud", type: "textarea", text: "¿Qué te motiva del mundo de la salud y el bienestar?" },
+  { section: "Motivación", key: "Mayor fortaleza", type: "textarea", text: "¿Cuál consideras que es tu mayor fortaleza profesional?" },
+  { section: "Motivación", key: "Ingresos deseados", type: "text", text: "¿Qué ingresos mensuales te gustaría alcanzar en los próximos 12 meses?" },
+  { section: "Motivación", key: "Por qué elegirlo", type: "textarea", text: "Por último, ¿por qué crees que serías un buen representante de nuestra marca?" },
+  { section: "Redes Sociales", key: "Instagram", type: "text", text: "¿Cuál es tu usuario de Instagram? (Si no tienes, escribe «No tengo»)" },
+  { section: "Redes Sociales", key: "Facebook", type: "text", text: "¿Y en Facebook?" },
+  { section: "Redes Sociales", key: "LinkedIn", type: "text", text: "¿Tienes perfil en LinkedIn?" },
+  { section: "Redes Sociales", key: "TikTok", type: "text", text: "¿Y en TikTok?" }
+];let current = 0, responses = {}, multiSelected = [], timerSec = 0, timerInterval;const chat = document.getElementById('chat'), optArea = document.getElementById('options-area'), progress = document.getElementById('progress'), timerEl = document.getElementById('timer');
+
+timerInterval = setInterval(() => { timerSec++; const m = Math.floor(timerSec/60), s = timerSec % 60; timerEl.textContent = m + ':' + String(s).padStart(2,'0'); }, 1000);function addBubble(text, role) {
+  const div = document.createElement('div'); div.className = role === 'agent' ? 'msg-agent' : 'msg-user';
+  div.innerHTML = role === 'agent' ? `<div class="agent-icon"><i class="ti ti-robot"></i></div><div class="bubble">${text}</div>` : `<div class="bubble">${text}</div>`;
+  chat.appendChild(div); setTimeout(() => chat.scrollTop = chat.scrollHeight, 50);
+}function addSection(name) { const div = document.createElement('div'); div.className = 'section-badge'; div.textContent = '— ' + name + ' —'; chat.appendChild(div); }function getEffectiveIndex() { let idx = 0; for (let i = 0; i < questions.length; i++) { if (questions[i].condition && !questions[i].condition(responses)) continue; if (idx === current) return i; idx++; } return -1; }function getTotalVisible() { return questions.filter(q => !q.condition || q.condition(responses)).length; }function renderCurrent() {
+  const qi = getEffectiveIndex(); if (qi < 0) { showEnd(); return; }
+  const q = questions[qi], total = getTotalVisible();
+  progress.style.width = (current / total * 100) + '%'; optArea.innerHTML = '';
+  if (current === 0 || (qi > 0 && questions[qi].section !== questions[qi-1]?.section)) addSection(q.section);
+  addBubble(q.text, 'agent');
+
+  if (q.type === 'welcome') {
+    const btn = document.createElement('button'); btn.className = 'confirm-btn'; btn.innerHTML = '<i class="ti ti-phone"></i> ¡Sí, comenzar!';
+    btn.onclick = () => { addBubble('¡Sí, comenzar!', 'user'); next(null); }; optArea.appendChild(btn);
+  } else if (q.type === 'single') {
+    const grid = document.createElement('div'); grid.className = 'options-grid';
+    q.opts.forEach(opt => { const btn = document.createElement('button'); btn.className = 'opt-btn'; btn.textContent = opt; btn.onclick = () => { addBubble(opt, 'user'); next(opt); }; grid.appendChild(btn); });
+    optArea.appendChild(grid);
+  } else if (q.type === 'multi') {
+    multiSelected = []; const note = document.createElement('div'); note.className = 'multi-note'; note.textContent = 'Selecciona una o más opciones';
+    const grid = document.createElement('div'); grid.className = 'options-grid';
+    q.opts.forEach(opt => { const btn = document.createElement('button'); btn.className = 'opt-btn'; btn.textContent = opt; btn.onclick = () => { if (multiSelected.includes(opt)) { multiSelected = multiSelected.filter(x => x !== opt); btn.classList.remove('selected'); } else { multiSelected.push(opt); btn.classList.add('selected'); } confirmBtn.disabled = multiSelected.length === 0; }; grid.appendChild(btn); });
+    const confirmBtn = document.createElement('button'); confirmBtn.className = 'confirm-btn'; confirmBtn.textContent = 'Confirmar selección'; confirmBtn.disabled = true;
+    confirmBtn.onclick = () => { addBubble(multiSelected.join(', '), 'user'); next(multiSelected.join(', ')); }; optArea.appendChild(note); optArea.appendChild(grid); optArea.appendChild(confirmBtn);
+  } else {
+    const row = document.createElement('div'); row.className = 'text-input-row';
+    const input = document.createElement('input'); input.type = q.type === 'number' ? 'number' : 'text'; input.placeholder = 'Escribe aquí...'; input.style.width = '100%';
+    const btn = document.createElement('button'); btn.className = 'send-btn'; btn.innerHTML = '<i class="ti ti-arrow-right"></i>';
+    const submit = () => { if (!input.value.trim()) return; addBubble(input.value.trim(), 'user'); next(input.value.trim()); };
+    btn.onclick = submit; input.onkeydown = (e) => { if (e.key === 'Enter') submit(); }; row.appendChild(input); row.appendChild(btn); optArea.appendChild(row); setTimeout(() => input.focus(), 100);
+  }
+}function next(value) {
+  const qi = getEffectiveIndex(); if (qi >= 0 && questions[qi].key) responses[questions[qi].key] = value;
+  current++; setTimeout(() => { const nextQi = getEffectiveIndex(); if (nextQi < 0) { showEnd(); return; } renderCurrent(); }, 400);
+}
+
+// 🚀 ENVÍO AUTOMÁTICO RECOMPILADO
+function enviarRespuestas() {
+  let datosCuerpo = {};
+  Object.keys(responses).forEach(pregunta => {
+    datosCuerpo[pregunta] = responses[pregunta];
+  });
+
+  fetch(`https://formsubmit.co/ajax/${TU_CORREO}`, {
+    method: "POST",
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify({
+      _subject: "🚀 Nueva Postulación Representante Biotecnología",
+      ...datosCuerpo
+    })
+  })
+  .then(res => console.log("Éxito"))
+  .catch(err => console.error("Error", err));
+}
+
+function showEnd() {
+  clearInterval(timerInterval); progress.style.width = '100%'; optArea.innerHTML = ''; chat.innerHTML = '';
+  
+  enviarRespuestas(); 
+
+  const end = document.createElement('div'); end.className = 'end-screen';
+  end.innerHTML = `
+    <i class="ti ti-circle-check" aria-hidden="true"></i>
+    <h3>¡Gracias por postularte!</h3>
+    <p>Tu solicitud ha sido registrada.<br>Nuestro equipo evaluará tu perfil y nos comunicaremos contigo.</p>
+  `;
+  chat.parentElement.replaceChild(end, chat);
+}
+
+renderCurrent();</script></body></html>
